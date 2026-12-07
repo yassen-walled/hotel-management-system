@@ -2,7 +2,7 @@ rooms={101:500,102:700,103:1000,104:1200,105:1500}
 booked=[]
 customers=[]
 guests={}
-discount=0
+room_discount={}
 hotel_info=("yassen hotel ","suez")
 valid_rooms=set(rooms)
 def view_rooms():
@@ -21,10 +21,14 @@ def book_room(room):
     else:
         booked.append(room)
         return"Room booked successfully"
-def check_in(name,phone):
+def check_in(name,phone,room):
     """check in a guest and return discount and message"""
     if len(phone)!=11:
         return 0,"phone number must be 11 digits"
+    elif room not in rooms:
+        return 0,"Room does not exist"
+    elif room not in booked:
+        return 0,"Room is not booked"
     elif name in customers:
         return 5,"Welcome back! You get a 5% discount"
     else:
@@ -72,14 +76,17 @@ while True:
     elif choice==3:
         name=input("Enter your name:")
         phone=input("Enter your phone number:")
-        discount,message=check_in(name,phone)
+        room=read_number("Enter room number:")
+        discount,message=check_in(name,phone,room)
+        room_discount[room]=discount
         print(message)
     elif choice==4:
         room=read_number("Enter room number:")   
-        total=check_out(room,discount) 
+        total=check_out(room,room_discount.get(room,0)) 
         if total is None:
             print("Room is not booked")
         else:
+            room_discount.pop(room,None)
             print("Total bill:",total)
             print("Check_out done")
     elif choice==5:
@@ -92,7 +99,7 @@ while True:
         room=read_number("Enter room number to cancel:")
         print(cancel_booking(room)) 
     elif choice==7:
-        print("Googbaye")   
+        print("Goodbye")   
         break
     else:
         print("invalide choice")     
