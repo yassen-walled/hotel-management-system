@@ -62,7 +62,7 @@ Choosing option 2 before anything is booked prints:
 
 - The menu and room prompts only accept whole numbers; anything else asks again, and there is no way to cancel out of a prompt except stopping the program.
 - The phone number is checked for length only (11 characters), not for digits.
-- Check-in does not check that the room was booked, and a returning guest's phone number is not saved again.
-- The 5% discount is a single value for the whole session: it applies to the next check-out, whatever room that is, and it is cleared when a different, first-time guest checks in.
+- Check-in checks that the room exists and is booked; a returning guest's phone number is not saved again.
+- The 5% discount is stored per room: it is set at check-in for that room and applies only when that same room is checked out, then it is cleared.
 - Everything is stored in memory, so bookings and guests are lost when the program closes.
 - Room numbers and prices are fixed in the code.
