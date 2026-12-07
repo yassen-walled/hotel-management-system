@@ -66,4 +66,3 @@ Choosing option 2 before anything is booked prints:
 - The 5% discount is a single value for the whole session: it applies to the next check-out, whatever room that is, and it is cleared when a different, first-time guest checks in.
 - Everything is stored in memory, so bookings and guests are lost when the program closes.
 - Room numbers and prices are fixed in the code.
-
