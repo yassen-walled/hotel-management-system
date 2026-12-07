@@ -3,7 +3,7 @@ booked=[]
 customers=[]
 guests={}
 discount=0
-hotel_info=("yasmeen hotel ","suez")
+hotel_info=("yassen hotel ","suez")
 valid_rooms=set(rooms)
 def view_rooms():
     """show all rooms and if thay are booked"""
@@ -45,6 +45,14 @@ def cancel_booking(room):
         booked.remove(room)
         return "Booking cancelled"
     return "room is not booked"
+def read_number(prompt):
+    """read a number and ask again if the input is not a number"""
+    while True:
+        text=input(prompt)
+        try:
+            return int(text)
+        except ValueError:
+            print("Please enter a number")
 print("Welcome to",hotel_info[0])
 while True:
     print("1.Book a Room")
@@ -54,9 +62,9 @@ while True:
     print("5.Guest information")
     print("6.Cancel Booking")
     print("7.Exit")
-    choice=int(input("Enter your choice:"))
+    choice=read_number("Enter your choice:")
     if choice==1:
-        room=int(input("Enter your number:"))
+        room=read_number("Enter your number:")
         print(book_room(room))
         
     elif choice==2:
@@ -67,7 +75,7 @@ while True:
         discount,message=check_in(name,phone)
         print(message)
     elif choice==4:
-        room=int(input("Enter room number:"))   
+        room=read_number("Enter room number:")   
         total=check_out(room,discount) 
         if total is None:
             print("Room is not booked")
@@ -81,13 +89,14 @@ while True:
             for name,phone in guests.items():
                 print("Name:",name,"Phone:",phone)
     elif choice==6:
-        room=int(input("Enter room number to cancel:"))
+        room=read_number("Enter room number to cancel:")
         print(cancel_booking(room)) 
     elif choice==7:
         print("Googbaye")   
         break
     else:
         print("invalide choice")     
+
 
 
 
