@@ -60,7 +60,7 @@ Choosing option 2 before anything is booked prints:
 
 ## Known limitations
 
-- Input is read with `int()`, so typing anything that is not a number at the menu or room prompt stops the program with an error.
+- The menu and room prompts only accept whole numbers; anything else asks again, and there is no way to cancel out of a prompt except stopping the program.
 - The phone number is checked for length only (11 characters), not for digits.
 - Check-in does not check that the room was booked, and a returning guest's phone number is not saved again.
 - The 5% discount is a single value for the whole session: it applies to the next check-out, whatever room that is, and it is cleared when a different, first-time guest checks in.
