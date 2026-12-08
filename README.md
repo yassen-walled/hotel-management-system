@@ -6,23 +6,22 @@ A small console program for managing a hotel, written in Python. It is a first-y
 
 The program opens a numbered menu, and each option does one thing:
 
-1. **Book a Room** - book a room by its number. It answers "Room booked successfully", "Room is already booked", or "Room does not exist".
-2. **View Rooms** - print every room with its price and whether it is booked or available.
-3. **Check-in** - take a guest's name and phone number. The phone number must be 11 digits. A guest whose name has checked in before gets a 5% discount.
-4. **Check-out** - enter a room number, free the room, and print the total bill, with the 5% discount taken off if one was earned at check-in.
-5. **Guest information** - print the name and phone number of every guest who has checked in.
-6. **Cancel Booking** - free a booked room without printing a bill.
-7. **Exit** - close the program.
+1. **View Rooms** - print every room with its price and whether it is booked or available.
+2. **Book a Room** - book a room by its number. It answers "Room booked successfully", "Room is already booked", or "Room does not exist".
+3. **Check-in** - take a guest's name and phone number. The phone number must be 11 digits. A guest whose name has checked in before gets an 18% discount.
+4. **Check-out** - enter a room number, free the room, and print the total bill with the discount taken off.
+5. **Cancel Booking** - free a booked room without printing a bill.
+6. **Exit** - close the program.
 
-The hotel has five rooms with fixed prices:
+Rooms and prices are fixed in the code:
 
 | Room | Price |
 | ---- | ----- |
-| 101  | 500   |
-| 102  | 700   |
-| 103  | 1000  |
-| 104  | 1200  |
-| 105  | 1500  |
+| 101  | 300   |
+| 105  | 300   |
+| 110  | 400   |
+| 115  | 500   |
+| 120  | 600   |
 
 ## How to run
 
@@ -34,35 +33,32 @@ python main.py
 
 ## Sample run
 
-This is the menu you see when the program starts:
-
 ```
-Welcome to yassen hotel 
-1.Book a Room
-2.View Rooms
+Welcome to CRAZY hotel 
+1.View Rooms
+2.book a Room
 3.Check-in
 4.Check-out
-5.Guest information
-6.Cancel Booking
-7.Exit
-Enter your choice:
+5.Cancel Booking
+6.Exit
+Enter your choice (1-6):
 ```
 
-Choosing option 2 before anything is booked prints:
+Choosing option 1 before anything is booked prints:
 
 ```
-101 500 Available
-102 700 Available
-103 1000 Available
-104 1200 Available
-105 1500 Available
+available rooms and their prices:
+101 300 Available
+105 300 Available
+110 400 Available
+115 500 Available
+120 600 Available
 ```
 
-## Known limitations
+## Notes and limitations
 
-- The menu and room prompts only accept whole numbers; anything else asks again, and there is no way to cancel out of a prompt except stopping the program.
-- The phone number is checked for length only (11 characters), not for digits.
-- Check-in checks that the room exists and is booked; a returning guest's phone number is not saved again.
-- The 5% discount is stored per room: it is set at check-in for that room and applies only when that same room is checked out, then it is cleared.
+- Room numbers and the menu choice are read with a helper that asks again when the input is not a whole number.
+- Check-in checks the phone length only (11 characters, not digits), and it does not check that the room exists or is booked.
+- The discount is held in one variable in the menu loop, so it applies to the next check-out whatever room that is, and it resets after a bill is printed.
+- A returning guest is recognised by name alone.
 - Everything is stored in memory, so bookings and guests are lost when the program closes.
-- Room numbers and prices are fixed in the code.
